@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="he" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gallium_hebrew Layout</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #2b2b2b;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+
+  .keyboard {
+    background: #3d3d3d;
+    padding: 32px 36px 36px;
+    border-radius: 18px;
+    display: inline-block;
+  }
+
+  .title {
+    text-align: center;
+    color: #c8c0bc;
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 10px 0 20px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #4e4e4e;
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+  }
+
+  .row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    justify-content: center;
+  }
+
+  .row:first-of-type { margin-top: 20px; }
+
+  .key {
+    width: 82px;
+    height: 82px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 32px;
+    font-weight: 600;
+    position: relative;
+    transition: transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .key .freq {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+
+  .split {
+    width: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="keyboard">
+  <div class="title">gallium hebrew</div>
+  <div id="layout"></div>
+</div>
+
+<script>
+const layout = [
+  [['ף',0.217],['פ',2.177],['ל',6.115],['צ',1.254],['ז',0.875],null,['ט',1.562],['ק',2.376],['ח',2.184],['ך',0.374],[',',1.426]],
+  [['ה',8.225],['ב',5.390],['ר',5.911],['ת',5.352],['ד',2.523],null,['ע',2.548],['א',4.455],['י',10.965],['ו',10.800],['מ',4.915]],
+  [['ן',1.257],['ם',2.492],['נ',3.489],['ש',4.156],['ס',2.090],null,['כ',1.836],['ג',1.561],["'",0.793],['ץ',0.136],['.',1.260]]
+];
+
+// Color stops: teal (cold) → mauve (mid) → red (hot)
+const cold  = { r: 95, g: 158, b: 160 };  // #5f9ea0
+const mid   = { r: 148, g: 100, b: 118 }; // #946476
+const hot   = { r: 220, g: 68,  b: 68  }; // #dc4444
+
+function lerp(a, b, t) {
+  return Math.round(a + (b - a) * t);
+}
+
+function freqToColor(freq) {
+  // Map frequency to 0..1 using sqrt for better visual spread
+  const maxFreq = 11.0;
+  const t = Math.sqrt(Math.min(freq / maxFreq, 1.0));
+
+  let r, g, b;
+  if (t < 0.5) {
+    const u = t / 0.5;
+    r = lerp(cold.r, mid.r, u);
+    g = lerp(cold.g, mid.g, u);
+    b = lerp(cold.b, mid.b, u);
+  } else {
+    const u = (t - 0.5) / 0.5;
+    r = lerp(mid.r, hot.r, u);
+    g = lerp(mid.g, hot.g, u);
+    b = lerp(mid.b, hot.b, u);
+  }
+  return `rgb(${r},${g},${b})`;
+}
+
+const container = document.getElementById('layout');
+
+layout.forEach(row => {
+  const rowDiv = document.createElement('div');
+  rowDiv.className = 'row';
+
+  row.forEach(item => {
+    if (item === null) {
+      const spacer = document.createElement('div');
+      spacer.className = 'split';
+      rowDiv.appendChild(spacer);
+      return;
+    }
+
+    const [char, freq] = item;
+    const key = document.createElement('div');
+    key.className = 'key';
+    key.style.backgroundColor = freqToColor(freq);
+
+    const label = document.createElement('span');
+    label.textContent = char;
+    key.appendChild(label);
+
+    const freqLabel = document.createElement('span');
+    freqLabel.className = 'freq';
+    freqLabel.textContent = freq.toFixed(1) + '%';
+    key.appendChild(freqLabel);
+
+    rowDiv.appendChild(key);
+  });
+
+  container.appendChild(rowDiv);
+});
+</script>
+</body>
+</html>
