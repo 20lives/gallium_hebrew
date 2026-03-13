@@ -8,9 +8,9 @@ GalliumHebrew is an optimized Hebrew keyboard layout generated with [oxeylyzer](
 
 Hebrew has two standard keyboard layouts and both are terrible by modern standards.
 
-**קראטון (SI-1452)** dates back to typewriters. It has no dedicated comma key — pressing the physical `,` key produces ת (Tav). Its same-finger bigram rate is over 14%, nearly 5× worse than optimized English layouts like Gallium.
+**Kraton / קראטון (SI-1452)** dates back to typewriters. It has no dedicated comma key — pressing the physical `,` key produces ת (Tav). Its same-finger bigram rate is over 14%, nearly 5× worse than optimized English layouts like Gallium.
 
-**ארקן (SI-1452-2)** is a 2018 Israeli standard designed by Dr. Yuval Rabinovich. It moved some final-form letters and aligned punctuation to QWERTY positions, but kept most of the same key placement problems. SFB rate remained above 14%. It was never widely adopted.
+**ARKN / ארקן (SI-1452-2)** is a 2018 Israeli standard designed by Dr. Yuval Rabinovich. It moved some final-form letters and aligned punctuation to QWERTY positions, but kept most of the same key placement problems. SFB rate remained above 14%. It was never widely adopted.
 
 GalliumHebrew was generated from scratch using a Hebrew Wikipedia corpus of 10.8 million sentences, with optimization weights tuned to reproduce Gallium's design philosophy: balance rolls and alternation, minimize same-finger bigrams, and keep redirects low.
 
@@ -26,7 +26,7 @@ GalliumHebrew solves this by **pinning `, ' .` to the same physical positions as
 
 Analyzed with oxeylyzer against a Hebrew Wikipedia corpus:
 
-| Metric | קראטון (SI-1452) | ארקן (SI-1452-2) | GalliumHebrew |
+| Metric | Kraton / קראטון (SI-1452) | ARKN / ארקן (SI-1452-2) | GalliumHebrew |
 |--------|-------------------|-------------------|---------------|
 | **Score** | -1.716 | -1.693 | **-0.055** |
 | **SFB** | 14.08% | 14.48% | **3.02%** |
@@ -69,7 +69,7 @@ The config remaps physical key positions to the SI-1452 key that produces the de
 
 ## Generation
 
-GalliumHebrew was generated with [oxeylyzer](https://github.com/O-X-E-Y/oxeylyzer) using:
+GalliumHebrew was generated with oxeylyzer using:
 
 - **Corpus**: [Hebrew Wikipedia sentences](https://github.com/tomron87/hebrew-wikipedia-sentences-corpus) (10.8M sentences, ~450M characters)
 - **Pinned keys**: `, ' .` at Gallium-matching positions
@@ -78,7 +78,7 @@ GalliumHebrew was generated with [oxeylyzer](https://github.com/O-X-E-Y/oxeylyze
 ## Credits
 
 - [Gallium](https://github.com/GalileoBlues/Gallium) by GalileoBlues — the English layout whose design philosophy inspired this
-- [oxeylyzer](https://github.com/O-X-E-Y/oxeylyzer) by O-X-E-Y — the keyboard layout analyzer and generator
+- [oxeylyzer](https://github.com/O-X-E-Y/oxeylyzer) by O-X-E-Y — the keyboard layout analyzer and generator used to create GalliumHebrew
 - [Hebrew Wikipedia Sentences Corpus](https://github.com/tomron87/hebrew-wikipedia-sentences-corpus) by tomron87
 - Hebrew standard layouts: SI-1452 (classic) and SI-1452-2 (ARKN) by the Standards Institution of Israel
 
